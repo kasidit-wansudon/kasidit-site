@@ -15,3 +15,6 @@ web/node_modules
 
 # the machine-wide ignore file hides these; this project needs them in git
 !package-lock.json
+
+# local editor and preview settings
+.claude/
