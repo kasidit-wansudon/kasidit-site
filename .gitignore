@@ -3,3 +3,15 @@ node_modules/
 .vscode/
 dist
 web/node_modules
+
+# secrets, tool output and system files
+.env
+.env.*
+*.log
+*.pem
+.dev.vars
+.wrangler/
+!.env.example
+
+# the machine-wide ignore file hides these; this project needs them in git
+!package-lock.json
