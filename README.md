@@ -1,57 +1,48 @@
 # kasidit-site
 
-Static MVP landing page for the Kasidit framework. Pure HTML + Tailwind CDN. No build step.
+Landing page for [Kasidit](https://github.com/kasidit-wansudon/kasidit), an AI coding framework for Claude Code. The same address answers `curl` with a short shell script that prints the install steps.
 
-## Preview locally
+**Live:** https://kasi.kasion.dev (Cloudflare Worker `kasi-installer`)
 
-Just open `index.html` in a browser, or serve it:
+## Run
 
 ```bash
-python3 -m http.server 8000
-# then visit http://localhost:8000
+cd web
+npm install
+npm run dev     # http://localhost:5173
 ```
 
-## Deploy to GitHub Pages
+This shows the page only. The `curl` answer comes from the Worker in `main.js`.
 
-1. Create an empty repo on GitHub (e.g. `kasidit-wansudon/kasidit-site`).
-2. Push this directory:
+## Deploy
 
-   ```bash
-   git init
-   git add .
-   git commit -m "init: kasidit landing mvp"
-   git branch -M main
-   git remote add origin git@github.com:kasidit-wansudon/kasidit-site.git
-   git push -u origin main
-   ```
+By hand; the repository has no publish workflow. Wrangler needs Node 22 (`nvm use 22`).
 
-3. On GitHub: **Settings → Pages → Build and deployment**
-   - Source: **Deploy from a branch**
-   - Branch: **main** / **/ (root)**
-   - Save.
-
-4. Wait ~1 minute. Site goes live at `https://kasidit-wansudon.github.io/kasidit-site/`.
-
-For a custom domain, add a `CNAME` file containing the domain and configure DNS per the GitHub Pages docs.
-
-## Structure
-
-```
-.
-├── index.html          # single-page landing
-├── assets/
-│   └── favicon.svg     # "K" glyph
-├── README.md
-├── LICENSE             # MIT
-└── .gitignore
+```bash
+cd web && npm run build && cd ..    # type-check, then write dist/
+npx wrangler@4 deploy
 ```
 
-## Stack
+`dist/` is not in git, so always build first.
 
-- Tailwind CSS via CDN (`https://cdn.tailwindcss.com`) — no npm, no build
-- Vanilla JS: theme toggle + copy-to-clipboard
-- System font stack (default Tailwind `font-sans`)
+## Layout
 
-## License
+```
+web/                 the page: Vite, React, Tailwind
+  src/data/site.ts   version, hooks, benchmark, install lines, links
+  public/            copied into dist/ as it is; data/catalog.json lists commands and agents
+main.js              Worker: browsers get dist/, other clients get the script
+install-script.js    the script that curl receives
+public/, CNAME       left from the old GitHub Pages site, not used by the Worker
+```
 
-MIT — see `LICENSE`.
+## Good to know
+
+- `main.js` picks by User-Agent, and only on `/`. A client without a browser name in it gets the script, not the page.
+- A new framework version means editing `VERSION` in `site.ts`, the title and counts in `web/index.html`, the "New in" line in `web/src/components/Sections.tsx`, and `catalog.json`. The counts on the page itself are computed.
+- Everything in `web/public/` goes online, also files the page does not read (`data/content.json`, `data/voice.md`).
+- `kasi.kasion.dev` is not in `wrangler.toml`. The domain is linked to the Worker in Cloudflare.
+- Install commands are written twice: `install-script.js` and `INSTALL_LINES` in `site.ts`. Change both.
+- `install-script.js` must stay a JS string. Cloudflare's firewall blocks the upload of a raw shell file.
+
+MIT, see `LICENSE`.
