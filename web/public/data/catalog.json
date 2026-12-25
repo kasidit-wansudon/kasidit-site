@@ -43,12 +43,6 @@
       "source_file": "commands/kasi-docs.md"
     },
     {
-      "name": "kasi-fix",
-      "description": "Bug fix mission with conservative discipline",
-      "description_th": "มิชชั่นแก้บั๊กแบบระมัดระวัง",
-      "source_file": "commands/kasi-fix.md"
-    },
-    {
       "name": "kasi-graph",
       "description": "Function call graph — build/show/extract subgraph for scoped audit",
       "description_th": "Function call graph — build/show/extract subgraph สำหรับ audit แบบจำกัดขอบเขต",
@@ -167,6 +161,18 @@
       "description": "Delegate mode — Claude plans and reviews, GPT (Codex CLI) and Gemini (Antigravity CLI) execute; global share settings with an auto strategy",
       "description_th": "โหมดส่งต่องาน — Claude วางแผนและตรวจงาน ให้ GPT (Codex CLI) และ Gemini (Antigravity CLI) ลงมือทำ ตั้งสัดส่วนแบบ global และมีโหมด auto",
       "source_file": "commands/kasi-delegate.md"
+    },
+    {
+      "name": "kasi-tdd",
+      "description": "Test-first mode (optional) — RED → GREEN → REFACTOR for one task, or turn TDD on/off for the project.",
+      "description_th": "โหมดเขียนเทสต์ก่อน (เลือกใช้ได้) — RED → GREEN → REFACTOR ทีละงาน หรือเปิด/ปิด TDD ทั้งโปรเจกต์",
+      "source_file": "commands/kasi-tdd.md"
+    },
+    {
+      "name": "kasi-chrome",
+      "description": "Open your real Chrome on macOS even when a headless test Chrome is hiding it.",
+      "description_th": "เปิด Chrome ตัวจริงของคุณบน macOS แม้มี Chrome สำหรับเทสต์แบบ headless บังอยู่",
+      "source_file": "commands/kasi-chrome.md"
     }
   ],
   "agents": [

@@ -151,7 +151,7 @@ export function Delegate() {
     <section id="delegate" className="scroll-mt-24 px-4 py-28">
       <div className="mx-auto max-w-7xl">
         <div className="max-w-3xl">
-          <Kicker>{t({ en: 'New in v0.18 · /kasi-delegate', th: 'ใหม่ใน v0.18 · /kasi-delegate' })}</Kicker>
+          <Kicker>{t({ en: 'Since v0.18 · /kasi-delegate', th: 'ตั้งแต่ v0.18 · /kasi-delegate' })}</Kicker>
           <h2 className="mt-3 text-4xl font-medium tracking-[-0.045em] md:text-6xl">
             {t({ en: 'Talk to Claude.', th: 'คุยกับ Claude' })}
             <br />
@@ -191,6 +191,7 @@ export function Delegate() {
           <pre className="overflow-x-auto rounded-[28px] border border-surface-800 bg-[#0a0d12] p-6 font-mono text-[13px] leading-relaxed text-surface-300">
 {`S=~/.claude/skills/kasidit/scripts/kasi_delegate.sh
 $S config on                `}<span className="text-surface-500"># off by default</span>{`
+$S config modes write image  `}<span className="text-surface-500"># default: images only</span>{`
 $S config set claude=40 gpt=30 gemini=30
 $S config strategy auto     `}<span className="text-surface-500"># Claude decides</span>{`
 $S stats                    `}<span className="text-surface-500"># actual vs target</span>{`
@@ -291,8 +292,8 @@ export function Benchmark() {
 
         <p className="mt-5 max-w-3xl text-sm leading-relaxed text-surface-500">
           {t({
-            en: 'On Haiku, Kasidit resolved the most and was the cheapest. On Fable, Superpowers resolved the most and both frameworks cost more than none. One run per arm — Kasidit vs Superpowers is a 1-task gap, a tie within noise. The clear signal: both frameworks beat no framework.',
-            th: 'บน Haiku Kasidit แก้ผ่านมากที่สุดและถูกที่สุด บน Fable Superpowers แก้ผ่านมากที่สุด และทั้งสอง framework แพงกว่าไม่ใช้ รันฝั่งละรอบเดียว ส่วนต่าง Kasidit กับ Superpowers คือ 1 task ถือว่าเสมอภายใน noise สิ่งที่ชัดคือทั้งสอง framework ชนะการไม่ใช้ framework',
+            en: 'On Haiku, Kasidit resolved the most and was the cheapest. On Fable, Superpowers resolved the most and both frameworks cost more than none. Kasidit ran through /kasi-fix, a command that v0.24 removed. One run per arm — Kasidit vs Superpowers is a 1-task gap, a tie within noise. The clear signal: both frameworks beat no framework.',
+            th: 'บน Haiku Kasidit แก้ผ่านมากที่สุดและถูกที่สุด บน Fable Superpowers แก้ผ่านมากที่สุด และทั้งสอง framework แพงกว่าไม่ใช้ Kasidit รันผ่าน /kasi-fix ซึ่งเอาออกแล้วใน v0.24 รันฝั่งละรอบเดียว ส่วนต่าง Kasidit กับ Superpowers คือ 1 task ถือว่าเสมอภายใน noise สิ่งที่ชัดคือทั้งสอง framework ชนะการไม่ใช้ framework',
           })}
         </p>
       </div>

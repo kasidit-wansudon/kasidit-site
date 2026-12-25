@@ -40,7 +40,7 @@ public/, CNAME       left from the old GitHub Pages site, not used by the Worker
 
 - `main.js` picks by User-Agent, and only on `/`. curl, wget, PowerShell, HTTPie, xh and fetch get the script; everything else gets the page, so link previews work. Check with `node --test test.mjs`.
 - `web/public/assets/og.png` is the share image, rendered at 1200x630 from `og.svg`. It shows the version and hook count.
-- A new framework version means editing `VERSION` in `site.ts`, the title and counts in `web/index.html`, the "New in" line in `web/src/components/Sections.tsx`, and `catalog.json`. The counts on the page itself are computed.
+- A new framework version means editing `VERSION` in `site.ts`, the title and counts in `web/index.html`, `og.svg` with a new `og.png`, and `catalog.json`. `node --test test.mjs` names what was forgotten. The counts on the page itself are computed.
 - Everything in `web/public/` goes online, also files the page does not read (`data/content.json`, `data/voice.md`).
 - `kasi.kasion.dev` is not in `wrangler.toml`. The domain is linked to the Worker in Cloudflare.
 - Install commands are written twice: `install-script.js` and `INSTALL_LINES` in `site.ts`. Change both.

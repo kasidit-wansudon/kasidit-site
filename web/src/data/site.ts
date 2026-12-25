@@ -1,7 +1,7 @@
 import catalog from '../../public/data/catalog.json';
 import type { Text } from '../i18n';
 
-export const VERSION = 'v0.18';
+export const VERSION = 'v0.24';
 export const REPO = 'https://github.com/kasidit-wansudon/kasidit';
 const SRC = `${REPO}/blob/main/plugins/kasidit`;
 
@@ -19,7 +19,7 @@ export interface Item {
 
 type CatalogEntry = { name: string; description: string; description_th: string; source_file: string };
 
-const NEW = new Set(['kasi-delegate', 'kasi-main', 'kasi-diagram']);
+const NEW = new Set(['kasi-tdd', 'kasi-chrome']);
 // Order = position in the grid: headline feature first.
 const FEATURED_ORDER = ['kasi-delegate', 'kasi-main', 'kasi-team'];
 const FEATURED = new Set(FEATURED_ORDER);
@@ -45,7 +45,6 @@ const HOOKS: Item[] = [
       th: 'ทำงานตอนเริ่ม session, resume, clear และหลัง compact ทุกครั้ง — ส่งกฎที่ปักหมุดซ้ำ และพาผู้ใช้ใหม่ตั้งค่าครั้งแรก',
     },
     url: `${SRC}/hooks/kasi-main.py`,
-    isNew: true,
   },
   {
     id: 'kasi-route.py',
@@ -66,7 +65,6 @@ const HOOKS: Item[] = [
       th: 'ก่อนจบรอบ — block คำตอบที่มีอักษรภาษาอื่นปน แล้วให้เขียนใหม่',
     },
     url: `${SRC}/hooks/kasi-main-check.py`,
-    isNew: true,
   },
   {
     id: 'kasi-status-nudge.py',
@@ -77,7 +75,6 @@ const HOOKS: Item[] = [
       th: 'ระหว่างงานนาน — ถ้าผ่านไป 8 tool call หรือ 2 นาทีโดยไม่บอกอะไรคุณ AI จะถูกสั่งให้เขียนสถานะสั้น ๆ (เสร็จแล้ว / กำลังทำ / ต่อไป) แล้วทำงานต่อ',
     },
     url: `${SRC}/hooks/kasi-status-nudge.py`,
-    isNew: true,
   },
   {
     id: 'kasi-verify.py',
@@ -137,7 +134,7 @@ export const BENCHMARK = {
 export const INSTALL_LINES: { kind: 'comment' | 'cmd'; text: string }[] = [
   { kind: 'comment', text: '# In Claude Code' },
   { kind: 'cmd', text: '/plugin marketplace add kasidit-wansudon/kasidit' },
-  { kind: 'cmd', text: '/plugin install kasidit' },
+  { kind: 'cmd', text: '/plugin install kasidit@kasidit' },
   { kind: 'comment', text: '# Update later' },
   { kind: 'cmd', text: '/plugin marketplace update kasidit' },
   { kind: 'comment', text: '# From a shell — prints the steps for your runtime' },

@@ -24,7 +24,7 @@
   <!-- Top label -->
   <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">
     <text x="600" y="100" font-size="20" fill="#fbbf24" letter-spacing="3" font-weight="600">
-      CLAUDE CODE PLUGIN · v0.18 · MIT
+      CLAUDE CODE PLUGIN · v0.24 · MIT
     </text>
   </g>
 
