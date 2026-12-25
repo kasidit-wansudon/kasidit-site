@@ -24,7 +24,7 @@
   <!-- Top label -->
   <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" text-anchor="middle">
     <text x="600" y="100" font-size="20" fill="#fbbf24" letter-spacing="3" font-weight="600">
-      CLAUDE CODE PLUGIN · v0.10.0 · MIT
+      CLAUDE CODE PLUGIN · v0.18 · MIT
     </text>
   </g>
 
@@ -59,7 +59,7 @@
 
     <!-- Pill 3 -->
     <rect x="610" y="430" width="220" height="44" rx="22" fill="rgba(6,182,212,0.10)" stroke="#06b6d4" stroke-opacity="0.35"/>
-    <text x="720" y="458" fill="#22d3ee" text-anchor="middle">5 backend hooks</text>
+    <text x="720" y="458" fill="#22d3ee" text-anchor="middle">8 runtime hooks</text>
 
     <!-- Pill 4 -->
     <rect x="850" y="430" width="180" height="44" rx="22" fill="rgba(168,85,247,0.10)" stroke="#a855f7" stroke-opacity="0.35"/>

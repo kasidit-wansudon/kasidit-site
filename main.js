@@ -2,8 +2,8 @@
  * Cloudflare Worker: kasi.kasion.dev
  *
  * Smart routing:
- * - curl → shell script installer
- * - browser → serve public/index.html
+ * - curl, wget, PowerShell, fetch tools → shell script installer
+ * - everyone else (browsers, link preview bots, crawlers) → the page
  */
 
 import installScript from './install-script.js';
@@ -12,9 +12,10 @@ export default {
   async fetch(request, env) {
     const userAgent = request.headers.get('User-Agent') || '';
     const path = new URL(request.url).pathname;
-    // Root only: a CLI client (curl/wget/fetch) lacks a browser UA token.
-    const isBrowser = /Mozilla|AppleWebKit|Chrome|Safari|Firefox|Edg/i.test(userAgent);
-    const isCurl = path === '/' && !isBrowser;
+    // Root only. Name the command line clients: anything unknown gets the page,
+    // so link previews work. PowerShell sends a Mozilla UA, hence the second test.
+    const isCli = /^(curl|wget2?|httpie|xh|fetch|libfetch)\b|PowerShell\//i.test(userAgent);
+    const isCurl = path === '/' && isCli;
 
     if (isCurl) {
       // Terminal: return shell script (imported from ./install.sh)
