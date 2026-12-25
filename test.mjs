@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import worker from './main.js';
 
 const env = { ASSETS: { fetch: async () => new Response('page') } };
@@ -42,4 +43,14 @@ test('everything else gets the page', async () => {
 
 test('other paths are never the script', async () => {
   assert.equal(await get('curl/8.7.1', '/assets/og.png'), 'page');
+});
+
+test('version and command count are the same everywhere on the page', () => {
+  const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
+  const version = read('web/src/data/site.ts').match(/VERSION = '(v[\d.]+)'/)[1];
+  const html = read('web/index.html');
+  const { commands } = JSON.parse(read('web/public/data/catalog.json'));
+  assert.ok(html.includes(`(${version})`), 'title in web/index.html');
+  assert.ok(html.includes(`${commands.length} commands`), 'description in web/index.html');
+  assert.ok(read('web/public/assets/og.svg').includes(version), 'og.svg (then render og.png again)');
 });
