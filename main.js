@@ -11,6 +11,9 @@ import installScript from './install-script.js';
 const HEADERS = {
   'Content-Security-Policy': [
     "default-src 'self'",
+    // Cloudflare adds its visitor counter to the page.
+    "script-src 'self' https://static.cloudflareinsights.com",
+    "connect-src 'self' https://cloudflareinsights.com",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src https://fonts.gstatic.com",
     "img-src 'self' data:",

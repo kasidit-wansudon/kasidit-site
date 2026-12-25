@@ -58,6 +58,7 @@ test('the page has safety headers and keeps its status', async () => {
   const res = await worker.fetch(new Request('https://kasi.kasion.dev/nope'), missing);
   assert.equal(res.status, 404);
   assert.match(res.headers.get('Content-Security-Policy'), /default-src 'self'/);
+  assert.match(res.headers.get('Content-Security-Policy'), /script-src 'self' https:\/\/static\.cloudflareinsights\.com;/);
   assert.equal(res.headers.get('X-Content-Type-Options'), 'nosniff');
 });
 
