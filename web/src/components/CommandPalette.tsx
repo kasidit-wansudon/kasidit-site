@@ -9,6 +9,7 @@ export default function CommandPalette({ open, setOpen }: { open: boolean; setOp
   const [q, setQ] = useState('');
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -24,12 +25,19 @@ export default function CommandPalette({ open, setOpen }: { open: boolean; setOp
   }, [open, setOpen]);
 
   useEffect(() => {
-    if (open) {
-      setQ('');
-      setActive(0);
-      requestAnimationFrame(() => inputRef.current?.focus());
-    }
+    if (!open) return;
+    const before = document.activeElement as HTMLElement | null;
+    setQ('');
+    setActive(0);
+    inputRef.current?.focus();
+    return () => before?.focus();
   }, [open]);
+
+  // Keep the chosen line visible when the arrow keys move past the edge of the list.
+  const move = (to: number) => {
+    setActive(to);
+    listRef.current?.children[to]?.scrollIntoView({ block: 'nearest' });
+  };
 
   const results = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -49,12 +57,15 @@ export default function CommandPalette({ open, setOpen }: { open: boolean; setOp
   const onInputKey = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
-      setActive((a) => Math.min(a + 1, results.length - 1));
+      move(Math.max(0, Math.min(active + 1, results.length - 1)));
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      setActive((a) => Math.max(a - 1, 0));
+      move(Math.max(active - 1, 0));
     } else if (e.key === 'Enter' && results[active]) {
+      e.preventDefault(); // or the same key press would push the button that gets the focus back
       go(results[active].url);
+    } else if (e.key === 'Tab') {
+      e.preventDefault(); // the list is reached with the arrow keys; the page behind it is not
     }
   };
 
@@ -64,7 +75,7 @@ export default function CommandPalette({ open, setOpen }: { open: boolean; setOp
       onClick={() => setOpen(false)}
       role="dialog"
       aria-modal="true"
-      aria-label="Search"
+      aria-label={t({ en: 'Search', th: 'ค้นหา' })}
     >
       <div
         className="w-full max-w-xl overflow-hidden rounded-2xl border border-surface-700 bg-surface-900 shadow-2xl"
@@ -80,29 +91,35 @@ export default function CommandPalette({ open, setOpen }: { open: boolean; setOp
               setActive(0);
             }}
             onKeyDown={onInputKey}
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="palette-list"
+            aria-activedescendant={results[active] ? `palette-${active}` : undefined}
+            aria-label={t({ en: 'Search commands, agents, hooks', th: 'ค้นหา command, agent, hook' })}
             placeholder={t({ en: 'Search commands, agents, hooks…', th: 'ค้นหา command, agent, hook…' })}
             className="h-12 flex-1 bg-transparent text-sm text-surface-100 placeholder:text-surface-500 focus:outline-none"
           />
           <kbd className="rounded border border-surface-700 px-1.5 text-[10px] text-surface-500">Esc</kbd>
         </div>
-        <ul className="max-h-[50vh] overflow-y-auto py-2">
+        <ul ref={listRef} id="palette-list" role="listbox" aria-label={t({ en: 'Results', th: 'ผลการค้นหา' })} className="max-h-[50vh] overflow-y-auto py-2">
           {results.length === 0 ? (
-            <li className="px-4 py-6 text-center text-sm text-surface-500">{t({ en: 'No match.', th: 'ไม่พบ' })}</li>
+            <li role="option" aria-selected="false" aria-disabled="true" className="px-4 py-6 text-center text-sm text-surface-500">{t({ en: 'No match.', th: 'ไม่พบ' })}</li>
           ) : (
             results.map((item, i) => (
-              <li key={item.id}>
-                <button
-                  type="button"
-                  onMouseEnter={() => setActive(i)}
-                  onClick={() => go(item.url)}
-                  className={`flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm ${
-                    i === active ? 'bg-surface-800 text-surface-100' : 'text-surface-300'
-                  }`}
-                >
-                  <span className="flex-1 truncate font-mono">{item.title}</span>
-                  <span className="text-xs text-surface-500">{item.kind}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-surface-500" />
-                </button>
+              <li
+                key={item.id}
+                id={`palette-${i}`}
+                role="option"
+                aria-selected={i === active}
+                onMouseMove={() => setActive(i)}
+                onClick={() => go(item.url)}
+                className={`flex w-full cursor-pointer items-center gap-3 px-4 py-2.5 text-left text-sm ${
+                  i === active ? 'bg-surface-800 text-surface-100' : 'text-surface-300'
+                }`}
+              >
+                <span className="flex-1 truncate font-mono">{item.title}</span>
+                <span className="text-xs text-surface-500">{item.kind}</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-surface-500" />
               </li>
             ))
           )}

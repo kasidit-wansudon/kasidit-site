@@ -79,7 +79,7 @@ export function PinnedRules() {
         </div>
 
         <div className="mt-4 grid gap-4 lg:grid-cols-[1.2fr_1fr]">
-          <pre className="overflow-x-auto rounded-[28px] border border-surface-800 bg-[#0a0d12] p-6 font-mono text-[13px] leading-relaxed text-surface-300">
+          <pre tabIndex={0} className="overflow-x-auto rounded-[28px] border border-surface-800 bg-[#0a0d12] p-6 font-mono text-[13px] leading-relaxed text-surface-300">
 {`---
 reply_language: th      `}<span className="text-surface-500"># set by onboarding</span>{`
 allow_scripts: chinese  `}<span className="text-surface-500"># optional</span>{`
@@ -188,7 +188,7 @@ export function Delegate() {
         </div>
 
         <div className="mt-4 grid gap-4 lg:grid-cols-[1.2fr_1fr]">
-          <pre className="overflow-x-auto rounded-[28px] border border-surface-800 bg-[#0a0d12] p-6 font-mono text-[13px] leading-relaxed text-surface-300">
+          <pre tabIndex={0} className="overflow-x-auto rounded-[28px] border border-surface-800 bg-[#0a0d12] p-6 font-mono text-[13px] leading-relaxed text-surface-300">
 {`S=~/.claude/skills/kasidit/scripts/kasi_delegate.sh
 $S config on                `}<span className="text-surface-500"># off by default</span>{`
 $S config modes write image  `}<span className="text-surface-500"># default: images only</span>{`
@@ -252,7 +252,7 @@ export function Benchmark() {
           </p>
         </div>
 
-        <div className="mt-12 overflow-x-auto rounded-[28px] border border-surface-800">
+        <div tabIndex={0} role="region" aria-label="Benchmark" className="mt-12 overflow-x-auto rounded-[28px] border border-surface-800">
           <table className="w-full min-w-[640px] text-left text-sm">
             <thead className="border-b border-surface-800 text-[11px] uppercase tracking-[0.18em] text-surface-500">
               <tr>

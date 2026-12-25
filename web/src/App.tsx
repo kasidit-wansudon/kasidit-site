@@ -27,15 +27,19 @@ function RotatingWord() {
   const { t } = useLang();
   const [i, setI] = useState(0);
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const id = window.setInterval(() => setI((v) => (v + 1) % ROTATING.length), 2200);
     return () => window.clearInterval(id);
   }, []);
   return (
-    <span className="rotating-word" aria-live="polite">
-      <span key={i} className="rotating-word-inner text-gradient">
-        {t(ROTATING[i])}
+    <>
+      <span className="sr-only">{t(ROTATING[0])}</span>
+      <span className="rotating-word" aria-hidden="true">
+        <span key={i} className="rotating-word-inner text-gradient">
+          {t(ROTATING[i])}
+        </span>
       </span>
-    </span>
+    </>
   );
 }
 
@@ -106,7 +110,7 @@ export default function App() {
               type="button"
               onClick={() => setPaletteOpen(true)}
               className="inline-flex items-center gap-2 rounded-full border border-surface-100/10 bg-surface-100/[0.03] px-3 py-1.5 text-sm text-surface-400 transition hover:border-surface-100/25 hover:text-surface-100"
-              aria-label="Search"
+              aria-label={`${t({ en: 'Search', th: 'ค้นหา' })} ${isMac ? '⌘K' : 'Ctrl K'}`}
             >
               <Search className="h-3.5 w-3.5" />
               <kbd className="hidden rounded border border-surface-100/15 px-1.5 text-[10px] text-surface-500 sm:inline">{isMac ? '⌘K' : 'Ctrl K'}</kbd>
@@ -115,11 +119,11 @@ export default function App() {
               type="button"
               onClick={() => setLang(lang === 'en' ? 'th' : 'en')}
               className="rounded-full border border-surface-100/10 px-3 py-1.5 font-mono text-xs text-surface-400 transition hover:border-surface-100/25 hover:text-surface-100"
-              aria-label="Switch language"
+              aria-label={lang === 'en' ? 'EN · ไทย, switch language' : 'ไทย · EN, เปลี่ยนภาษา'}
             >
               {lang === 'en' ? 'EN · ไทย' : 'ไทย · EN'}
             </button>
-            <a href={REPO} target="_blank" rel="noreferrer" className="pill-cta pill-cta-sm">
+            <a href={REPO} target="_blank" rel="noreferrer" aria-label="GitHub" className="pill-cta pill-cta-sm">
               <span className="hidden sm:inline">GitHub</span>
               <span className="pill-cta-dot">
                 <Github className="h-3.5 w-3.5" strokeWidth={2.2} />
@@ -184,7 +188,7 @@ export default function App() {
 
         {/* Marquee */}
         <section className="border-y border-surface-100/[0.07] py-7">
-          <div className="marquee-mask relative overflow-hidden">
+          <div className="marquee-mask relative overflow-hidden" aria-hidden="true">
             <div className="animate-marquee flex w-max gap-12 pr-12">
               {[...ITEMS, ...ITEMS]
                 .filter((i) => i.kind === 'command')
@@ -232,7 +236,7 @@ export default function App() {
                   <span className="text-surface-500">{t({ en: 'one click from source.', th: 'คลิกเดียวถึง source' })}</span>
                 </h2>
               </div>
-              <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter">
+              <div className="flex flex-wrap gap-2" role="group" aria-label={t({ en: 'Filter', th: 'ตัวกรอง' })}>
                 {FILTERS.map((f) => {
                   const count = f.key === 'all' ? ITEMS.length : ITEMS.filter((i) => i.kind === f.key).length;
                   const active = f.key === filter;
@@ -240,15 +244,14 @@ export default function App() {
                     <button
                       key={f.key}
                       type="button"
-                      role="tab"
-                      aria-selected={active}
+                      aria-pressed={active}
                       onClick={() => setFilter(f.key)}
                       className={`rounded-full border px-4 py-2 text-sm transition ${
                         active ? 'border-surface-100 bg-surface-100 text-surface-950' : 'border-surface-100/10 text-surface-400 hover:border-surface-100/30 hover:text-surface-100'
                       }`}
                     >
                       {t(f.label)}
-                      <span className={`ml-2 text-xs ${active ? 'text-surface-950/50' : 'text-surface-600'}`}>{count}</span>
+                      <span className={`ml-2 text-xs ${active ? 'text-surface-950/75' : 'text-surface-500'}`}>{count}</span>
                     </button>
                   );
                 })}
@@ -320,7 +323,7 @@ export default function App() {
       <footer className="border-t border-surface-100/[0.07] px-4 py-10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 text-sm text-surface-500 sm:flex-row">
           <p>© {new Date().getFullYear()} Kasidit Wansudon · MIT</p>
-          <p>
+          <p className="hidden sm:block">
             {t({ en: 'Press ', th: 'กด ' })}
             <kbd className="rounded border border-surface-100/15 px-1.5 text-xs">{isMac ? '⌘K' : 'Ctrl K'}</kbd>
             {t({ en: ' anywhere to search.', th: ' ที่ไหนก็ได้เพื่อค้นหา' })}
