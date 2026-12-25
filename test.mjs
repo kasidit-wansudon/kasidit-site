@@ -45,6 +45,29 @@ test('other paths are never the script', async () => {
   assert.equal(await get('curl/8.7.1', '/assets/og.png'), 'page');
 });
 
+test('http leads to https, but not for the script', async () => {
+  const ask = (ua) => worker.fetch(new Request('http://kasi.kasion.dev/?a=1', { headers: { 'User-Agent': ua } }), env);
+  const res = await ask(PAGE[0]);
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get('Location'), 'https://kasi.kasion.dev/?a=1');
+  assert.equal((await ask('curl/8.7.1')).status, 200);
+});
+
+test('the page has safety headers and keeps its status', async () => {
+  const missing = { ASSETS: { fetch: async () => new Response('gone', { status: 404 }) } };
+  const res = await worker.fetch(new Request('https://kasi.kasion.dev/nope'), missing);
+  assert.equal(res.status, 404);
+  assert.match(res.headers.get('Content-Security-Policy'), /default-src 'self'/);
+  assert.equal(res.headers.get('X-Content-Type-Options'), 'nosniff');
+});
+
+test('only built files are kept by the browser for long', async () => {
+  const cache = async (path) => (await worker.fetch(new Request(`https://kasi.kasion.dev${path}`), env)).headers.get('Cache-Control') || '';
+  assert.match(await cache('/assets/index-DFL86Ca4.js'), /immutable/);
+  assert.equal(await cache('/assets/og.png'), '');
+  assert.equal(await cache('/'), '');
+});
+
 test('version and command count are the same everywhere on the page', () => {
   const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
   const version = read('web/src/data/site.ts').match(/VERSION = '(v[\d.]+)'/)[1];

@@ -5,4 +5,5 @@ compatibility_date = "2026-06-27"
 [assets]
 directory = "./dist"  # built by `cd web && npm run build` (Vite)
 binding = "ASSETS"
+not_found_handling = "404-page"  # web/public/404.html
 run_worker_first = true
